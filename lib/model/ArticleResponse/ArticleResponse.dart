@@ -1,37 +1,37 @@
 import 'Article.dart';
 
-class ArticleResponse {
-  ArticleResponse({
-      this.status, 
-      this.code, 
-      this.message, 
-      this.totalResults, 
-      this.articles,});
+class ArticlesResponse {
+  ArticlesResponse({
+    this.status,
+    this.totalResults,
+    this.code,
+    this.message,
+    this.articles,});
 
-  ArticleResponse.fromJson(dynamic json) {
+  ArticlesResponse.fromJson(dynamic json) {
     status = json['status'];
+    totalResults = json['totalResults'];
     code = json['code'];
     message = json['message'];
-    totalResults = json['totalResults'];
     if (json['articles'] != null) {
       articles = [];
       json['articles'].forEach((v) {
-        articles?.add(Articles.fromJson(v));
+        articles?.add(Article.fromJson(v));
       });
     }
   }
   String? status;
+  num? totalResults;
   String? code;
   String? message;
-  num? totalResults;
-  List<Articles>? articles;
+  List<Article>? articles;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['status'] = status;
+    map['totalResults'] = totalResults;
     map['code'] = code;
     map['message'] = message;
-    map['totalResults'] = totalResults;
     if (articles != null) {
       map['articles'] = articles?.map((v) => v.toJson()).toList();
     }

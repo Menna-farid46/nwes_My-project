@@ -2,10 +2,10 @@ import 'Source.dart';
 
 class SourcesResponse {
   SourcesResponse({
-      this.status, 
-      this.code, 
-      this.message, 
-      this.sources,});
+    this.status,
+    this.code,
+    this.message,
+    this.sources,});
 
   SourcesResponse.fromJson(dynamic json) {
     status = json['status'];
@@ -14,14 +14,14 @@ class SourcesResponse {
     if (json['sources'] != null) {
       sources = [];
       json['sources'].forEach((v) {
-        sources?.add(Sources.fromJson(v));
+        sources?.add(Source.fromJson(v));
       });
     }
   }
   String? status;
   String? code;
   String? message;
-  List<Sources>? sources;
+  List<Source>? sources;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

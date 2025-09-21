@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:news_project/core/remote/network/Api_Manager.dart';
+import 'package:news_project/core/remote/network/ApiManager.dart';
 import 'package:news_project/core/resource/StringsManager.dart';
 import 'package:news_project/model/Category_model.dart';
-import 'package:news_project/ui/home/widget/CategoryDetails/Categories_details_object.dart';
 import 'package:news_project/ui/home/widget/home_widget.dart';
 import 'package:news_project/ui/home/widget/custom_drawer.dart';
+import 'package:news_project/ui/home/widget/CategoryDetails/ViewModel/CategoryDetailsViewModel.dart';
+
+import '../widget/CategoryDetails/Categories_details_object.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -16,12 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   //null
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    ApiManager.getSources("general");
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
           categorymodel ==
               null //ahooo
           ? HomeWidget(onCategoryClicked)
-          : CategoriesDetailsObject(categorymodel!),
+          :  CategoryDetailsWidget(categorymodel!),
     );
   }
 

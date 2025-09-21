@@ -5,7 +5,7 @@ import 'package:news_project/model/ArticleResponse/Article.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class ArticleItem extends StatelessWidget {
-Articles articles;
+Article articles;
 ArticleItem(this.articles);
   @override
   Widget build(BuildContext context) {

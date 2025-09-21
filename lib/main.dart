@@ -4,7 +4,10 @@ import 'package:news_project/core/resource/Appstyle.dart';
 import 'package:news_project/core/resource/RoutesManager.dart';
 import 'package:news_project/ui/home/screen/home_screen.dart';
 
+import 'core/di/di.dart';
+
 void main() {
+  configureDependencies();
   runApp(const MyApp());
 }
 

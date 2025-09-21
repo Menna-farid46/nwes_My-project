@@ -1,31 +1,58 @@
-import 'package:flutter/cupertino.dart';
-import 'package:news_project/core/remote/network/Api_Manager.dart';
-import 'package:news_project/model/SourcesResponse/Source.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_project/data/datasource_impl/SourcesDataSource_impl.dart';
+import 'package:news_project/data/repository/SourcesRepo.dart';
+import 'package:news_project/data/repositoryImpl/SourcesRepoImpl.dart';
 
-class CategoryDetialsViewModel extends ChangeNotifier {
-  List<Sources>? sources;
-  bool isloading = false;
-  String? errorMessage;
+import '../../../../../core/remote/network/ApiManager.dart';
+import '../../../../../model/SourcesResponse/Source.dart';
 
-  getSource(String category) async {
+class CategoryDetailsViewModel extends Cubit<CategoryDetailsStates> {
+  CategoryDetailsViewModel(this.sourcesRepo) : super(Loading()) {
+  }
+
+ SourcesRepo sourcesRepo;
+
+  getSources(String category) async {
     try {
-      isloading = true;
-      notifyListeners();
-
-      var response = await ApiManager.getSources(category);
-      isloading = false;
-      notifyListeners();
-
-      if (response?.status == "error") {
-        errorMessage = response?.message;
-      } else {
-        sources = response?.sources;
+      // handle logic of loading
+      emit(Loading());
+      var response = await sourcesRepo.Fetchsources(category);
+      response.fold(
+        (sources) {
+          emit(Success(sources));
+        },
+        (error) {
+          emit(Error(error));
+        },
+      );
+      /*
+      if(response.status=="error"){
+      // handle logic of server error
+       emit(Error(response.message!));
+      }else{
+        // handle logic of success
+        emit(Success(response.sources??[]));
       }
-      notifyListeners();
+      */
     } catch (e) {
-      isloading = false;
-      errorMessage = e.toString();
-      notifyListeners();
+      emit(Error(e.toString()));
+      // handle logic of exception error
     }
   }
 }
+
+abstract class CategoryDetailsStates {}
+
+class Success extends CategoryDetailsStates {
+  List<Source> sources;
+
+  Success(this.sources);
+}
+
+class Error extends CategoryDetailsStates {
+  String errorMessage;
+
+  Error(this.errorMessage);
+}
+
+class Loading extends CategoryDetailsStates {}
